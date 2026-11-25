@@ -142,21 +142,6 @@ const structuredData = [
               The last known plan is kept below for history and is excluded from the main comparison.
             </div>
           )}
-
-          <PriceTable plans={allPlans} showRank={false} />
-
-          {allPlans.some((plan) => plan.notes) && (
-            <div class="provider-card">
-              <h2 style="font-size: 1.1rem; margin-bottom: 10px;">Plan notes</h2>
-              <ul class="history-list" role="list">
-                {allPlans.filter((plan) => plan.notes).map((plan) => (
-                  <li>
-                    <span><strong>{plan.plan}</strong>: {plan.notes}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
         </div>
 
         <div class="stack">
@@ -189,6 +174,33 @@ const structuredData = [
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container container-wide">
+      <div class="section-head">
+        <div>
+          <span class="section-label">Plans</span>
+          <h2>Plans and pricing</h2>
+          <p>Every {provider.name} VPS plan we track, with specs, traffic, price per GB and last-known status.</p>
+        </div>
+      </div>
+
+      <PriceTable plans={allPlans} showRank={false} />
+
+      {allPlans.some((plan) => plan.notes) && (
+        <div class="provider-card" style="margin-top: 18px;">
+          <h2 style="font-size: 1.1rem; margin-bottom: 10px;">Plan notes</h2>
+          <ul class="history-list" role="list">
+            {allPlans.filter((plan) => plan.notes).map((plan) => (
+              <li>
+                <span><strong>{plan.plan}</strong>: {plan.notes}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   </section>
 </Base>

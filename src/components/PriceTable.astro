@@ -47,9 +47,9 @@ function topFeatures(features: string[]): { shown: string[]; extra: number } {
     <table class="price-table">
       <thead>
         <tr>
-          {showRank && <th scope="col">#</th>}
-          <th scope="col">Provider</th>
-          <th scope="col">Plan</th>
+          {showRank && <th scope="col" class="col-rank">#</th>}
+          <th scope="col" class="col-provider">Provider</th>
+          <th scope="col" class="col-plan">Plan</th>
           <th scope="col" class="num" data-sort-key="vcpu" aria-sort="none">
             <button class="sort-button" type="button" data-sort-key="vcpu">
               vCPU <span class="sort-arrow" aria-hidden="true">↕</span>
@@ -62,22 +62,16 @@ function topFeatures(features: string[]): { shown: string[]; extra: number } {
           </th>
           <th scope="col" data-sort-key="storage" aria-sort="none">
             <button class="sort-button" type="button" data-sort-key="storage">
-              Storage <span class="sort-arrow" aria-hidden="true">↕</span>
+              Storage / traffic <span class="sort-arrow" aria-hidden="true">↕</span>
             </button>
           </th>
-          <th scope="col">Traffic</th>
           <th scope="col" class="num" data-sort-key="price" aria-sort="none">
             <button class="sort-button" type="button" data-sort-key="price">
-              Price / mo <span class="sort-arrow" aria-hidden="true">↕</span>
+              Price <span class="sort-arrow" aria-hidden="true">↕</span>
             </button>
           </th>
-          <th scope="col" class="num" data-sort-key="value" aria-sort="none">
-            <button class="sort-button" type="button" data-sort-key="value">
-              R / GB RAM <span class="sort-arrow" aria-hidden="true">↕</span>
-            </button>
-          </th>
-          <th scope="col">Features</th>
-          <th scope="col"><span class="visually-hidden">Order</span></th>
+          <th scope="col" class="col-features">Features</th>
+          <th scope="col" class="col-order"><span class="visually-hidden">Order</span></th>
         </tr>
       </thead>
       <tbody id="plan-rows">
@@ -113,25 +107,31 @@ function topFeatures(features: string[]): { shown: string[]; extra: number } {
               <td class="num spec" data-label="vCPU">{plan.vcpu}</td>
               <td class="num spec" data-label="RAM">{formatGb(plan.ramGb)}</td>
               <td class="storage-cell" data-label="Storage">
-                {formatStorage(plan.storageGb)}
-                <span class={`badge ${plan.storageType === 'nvme' ? 'badge-nvme' : plan.storageType === 'ssd' ? 'badge-ssd' : ''}`}>
-                  {storageLabel(plan.storageType)}
+                <span class="cell-stack">
+                  <span class="storage-main">
+                    {formatStorage(plan.storageGb)}
+                    <span class={`badge ${plan.storageType === 'nvme' ? 'badge-nvme' : plan.storageType === 'ssd' ? 'badge-ssd' : ''}`}>
+                      {storageLabel(plan.storageType)}
+                    </span>
+                  </span>
+                  <span class="cell-sub">{plan.bandwidth} traffic</span>
                 </span>
               </td>
-              <td data-label="Traffic">{plan.bandwidth}</td>
-              <td class="price-cell" data-label="Price / mo">
-                <span class="price-main">{formatRand(plan.priceInclVatCents)}</span>
-                <span class="price-note">
-                  {plan.vatIncluded ? 'incl. VAT' : `listed ${formatRand(plan.priceAsListedCents)} excl.`}
-                  {plan.vatAssumed && (
-                    <span
-                      class="vat-flag"
-                      title="This provider does not state its VAT treatment on the pricing page. We grossed the listed price up by 15% for comparison."
-                    >*</span>
-                  )}
+              <td class="price-cell" data-label="Price">
+                <span class="cell-stack">
+                  <span class="price-main">{formatRand(plan.priceInclVatCents)}</span>
+                  <span class="price-note">
+                    {plan.vatIncluded ? 'incl. VAT' : `listed ${formatRand(plan.priceAsListedCents)} excl.`}
+                    {plan.vatAssumed && (
+                      <span
+                        class="vat-flag"
+                        title="This provider does not state its VAT treatment on the pricing page. We grossed the listed price up by 15% for comparison."
+                      >*</span>
+                    )}
+                  </span>
+                  <span class="cell-sub">{formatPerGbRam(plan.pricePerGbRamCents)} RAM</span>
                 </span>
               </td>
-              <td class="num pergb" data-label="R / GB RAM">{formatPerGbRam(plan.pricePerGbRamCents)}</td>
               <td class="features-cell" data-label="Features">
                 <div class="badge-stack">
                   {shown.map((feature) => (
