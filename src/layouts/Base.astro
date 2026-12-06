@@ -62,21 +62,12 @@ const structuredData = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
       <script type="application/ld+json" set:html={JSON.stringify(data)} />
     ))}
 
-    <!-- Matomo -->
-    <script is:inline>
-      var _paq = window._paq = window._paq || [];
-      /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
-      _paq.push(['trackPageView']);
-      _paq.push(['enableLinkTracking']);
-      (function() {
-        var u="https://analytics.fixes.co.za/";
-        _paq.push(['setTrackerUrl', u+'matomo.php']);
-        _paq.push(['setSiteId', '20']);
-        var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
-        g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
-      })();
-    </script>
-    <!-- End Matomo Code -->
+    <!-- Umami analytics -->
+    <script
+      defer
+      src="https://umami.fixes.co.za/script.js"
+      data-website-id="a86079fb-78ad-42e2-9d8e-16276e04d9c5"></script>
+    <!-- End Umami analytics -->
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
