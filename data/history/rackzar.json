@@ -64,5 +64,38 @@
         "storageGb": 200
       }
     ]
+  },
+  {
+    "date": "2026-12-07",
+    "plans": [
+      {
+        "id": "rackzar-klx1",
+        "priceInclVatCents": 9900,
+        "vcpu": 1,
+        "ramGb": 2,
+        "storageGb": 25
+      },
+      {
+        "id": "rackzar-klx2",
+        "priceInclVatCents": 19900,
+        "vcpu": 2,
+        "ramGb": 4,
+        "storageGb": 60
+      },
+      {
+        "id": "rackzar-klx3",
+        "priceInclVatCents": 39900,
+        "vcpu": 4,
+        "ramGb": 8,
+        "storageGb": 120
+      },
+      {
+        "id": "rackzar-klx4",
+        "priceInclVatCents": 49900,
+        "vcpu": 6,
+        "ramGb": 8,
+        "storageGb": 200
+      }
+    ]
   }
 ]
