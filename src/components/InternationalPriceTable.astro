@@ -211,7 +211,9 @@ function storageBadge(type: IntlRow['storageType']): { label: string; className:
                   {plan.requiresKyc && (
                     <span
                       class="badge badge-danger"
-                      title="The provider requires identity/KYC verification before it provisions a server. You may not get the VM instantly after payment."
+                      title={`The provider requires identity/KYC verification before it provisions a server. ${
+                        plan.kycNote ?? 'You may not get the VM instantly after payment.'
+                      }`}
                     >
                       KYC required
                     </span>

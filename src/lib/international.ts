@@ -49,6 +49,8 @@ export interface ProviderInput {
   region: IntlRegion;
   /** New accounts must pass identity/KYC verification before a server is provisioned. */
   requiresKyc?: boolean;
+  /** Extra detail about the verification process, shown in the KYC badge tooltip. */
+  kycNote?: string;
   plans: PlanInput[];
 }
 
@@ -58,6 +60,7 @@ export interface IntlRow extends PlanInput {
   providerUrl: string;
   region: IntlRegion;
   requiresKyc: boolean;
+  kycNote?: string;
   zarInclVatCents: number;
   pricePerGbRamCents: number;
   billingNote: string;
@@ -860,6 +863,9 @@ export const providers: ProviderInput[] = [
     name: 'Advin Servers',
     url: 'https://advinservers.com/vps',
     region: 'Europe',
+    requiresKyc: true,
+    kycNote:
+      'Advin quoted up to 72 hours to verify a new account, even after a test/hold transaction.',
     plans: [
       {
         id: 'advin-standard-1',
@@ -1396,6 +1402,7 @@ export const rows: IntlRow[] = providers
       providerUrl: provider.url,
       region: provider.region,
       requiresKyc: provider.requiresKyc ?? false,
+      kycNote: provider.kycNote,
       zarInclVatCents: zarInclVat(plan.price, plan.currency),
       pricePerGbRamCents: zarInclVat(plan.price, plan.currency) / plan.ramGb,
       billingNote: plan.billingNote ?? billingNote(plan, provider.slug),

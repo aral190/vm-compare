@@ -62,12 +62,12 @@ const structuredData = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
       <script type="application/ld+json" set:html={JSON.stringify(data)} />
     ))}
 
-    <!-- Umami analytics -->
     <script
+      is:inline
       defer
       src="https://umami.fixes.co.za/script.js"
-      data-website-id="a86079fb-78ad-42e2-9d8e-16276e04d9c5"></script>
-    <!-- End Umami analytics -->
+      data-website-id="a86079fb-78ad-42e2-9d8e-16276e04d9c5"
+    ></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
